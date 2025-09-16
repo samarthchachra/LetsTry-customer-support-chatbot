@@ -9,10 +9,15 @@ from src.api.routes_auth import router as auth_router
 from src.api.routes_chat import router as chat_router
 from src.api.routes_orders import router as orders_router
 from src.config import settings
+from src.db.models import Base
+from src.db.session import engine
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
     async with AsyncPostgresSaver.from_conn_string(
         settings.checkpoint_database_url
     ) as checkpointer:

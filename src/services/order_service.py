@@ -7,6 +7,52 @@ from src.db.models import Order, OrderItem
 
 
 class OrderService:
+    SUPPORT_OPTIONS_BY_STATUS = {
+        "PLACED": [
+            {"label": "Where is my order?", "message": "Where is my order?", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Cancel my order", "message": "I want to cancel my order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Change delivery address", "message": "I want to change the delivery address for this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Payment issue with this order", "message": "I have a payment issue with this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"},
+        ],
+        "CONFIRMED": [
+            {"label": "Where is my order?", "message": "Where is my order?", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Cancel my order", "message": "I want to cancel my order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Change delivery address", "message": "I want to change the delivery address for this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Payment issue with this order", "message": "I have a payment issue with this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"},
+        ],
+        "PACKED": [
+            {"label": "Where is my order?", "message": "Where is my order?", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Want to cancel my order", "message": "I want to cancel my order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Payment issue with this order", "message": "I have a payment issue with this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"},
+        ],
+        "IN_TRANSIT": [
+            {"label": "Where is my order?", "message": "Where is my order?", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Want to cancel my order", "message": "I want to cancel my order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Payment issue with this order", "message": "I have a payment issue with this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"},
+        ],
+        "DELIVERED": [
+            {"label": "Issue with the delivered order", "message": "I have an issue with my delivered order and would like to speak with a human support agent.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Payment issue with this order", "message": "I have a payment issue with this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"},
+        ],
+        "CANCELLED": [
+            {"label": "Check refund status", "message": "What is the refund status for this cancelled order?", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Payment issue with this order", "message": "I have a payment issue with this order.", "button_intent": "ORDER_OPS", "action": "CHAT"},
+            {"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"},
+        ],
+    }
+
+    @classmethod
+    def get_support_options(cls, status: str) -> list[dict]:
+        return cls.SUPPORT_OPTIONS_BY_STATUS.get(
+            status,
+            [{"label": "Issue with another order", "message": None, "button_intent": None, "action": "MAIN_MENU"}],
+        )
+
     def __init__(self, db: AsyncSession):
         self.db = db
 
@@ -90,6 +136,7 @@ class OrderService:
                 }
                 for t in order.tickets
             ],
+            "support_options": self.get_support_options(order.status),
         }
 
     async def cancel_order(self, user_id: uuid.UUID, order_id: str, reason: str) -> dict:

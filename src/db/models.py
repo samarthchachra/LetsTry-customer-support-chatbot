@@ -34,6 +34,7 @@ class User(Base):
 
     orders = relationship("Order", back_populates="user")
     tickets = relationship("SupportTicket", back_populates="user")
+    conversations = relationship("Conversation", back_populates="user")
 
 
 class Product(Base):
@@ -127,3 +128,57 @@ class SupportTicket(Base):
 
     order = relationship("Order", back_populates="tickets")
     user = relationship("User", back_populates="tickets")
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+
+    thread_id = Column(String(100), primary_key=True)
+    user_id = Column(
+        UUID(as_uuid=True), ForeignKey("users.user_id"), nullable=False, index=True
+    )
+    title = Column(String(200), nullable=True)
+    selected_order_id = Column(
+        String(20), ForeignKey("orders.order_id"), nullable=True
+    )
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    user = relationship("User", back_populates="conversations")
+    messages = relationship(
+        "ConversationMessage",
+        back_populates="conversation",
+        cascade="all, delete-orphan",
+        order_by="ConversationMessage.created_at",
+    )
+
+
+class ConversationMessage(Base):
+    __tablename__ = "conversation_messages"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    thread_id = Column(
+        String(100),
+        ForeignKey("conversations.thread_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    role = Column(String(20), nullable=False)
+    content = Column(Text, nullable=False)
+    intent = Column(String(50), nullable=True)
+    metadata_json = Column(JSONB, nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    conversation = relationship("Conversation", back_populates="messages")
