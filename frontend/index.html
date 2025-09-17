@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Try — Support</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+
+      <div id="login-view" class="screen">
+        <div class="mobile-header">
+          <div class="brand-title">Let's Try</div>
+          <span class="header-sub">Customer Support</span>
+        </div>
+        <div class="screen-body login-body">
+          <h2>Sign in</h2>
+          <p class="muted">Tap any demo account below (password: <code>test1234</code>)</p>
+          <form id="login-form" class="login-form">
+            <input type="email" id="login-email" placeholder="Email" required />
+            <input type="password" id="login-password" placeholder="Password" required />
+            <button type="submit" class="btn-primary">Continue</button>
+            <p id="login-error" class="error-text"></p>
+          </form>
+          <div class="demo-section">
+            <div class="section-label">Seeded Accounts</div>
+            <div id="demo-users-list" class="demo-users-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="orders-view" class="screen hidden">
+        <div class="mobile-header">
+          <div>
+            <div class="brand-title">Your Orders</div>
+            <span id="user-badge" class="header-sub"></span>
+          </div>
+          <button id="logout-btn" class="btn-ghost">Logout</button>
+        </div>
+        <div class="screen-body">
+          <div class="orders-toolbar">
+            <span class="section-label">Select an order for help</span>
+            <button id="refresh-orders-btn" class="btn-link">Refresh</button>
+          </div>
+          <div id="orders-list" class="orders-list"></div>
+        </div>
+        <div class="orders-footer">
+          <button id="general-faq-btn" class="btn-outline-full">General Policy & Product FAQ</button>
+        </div>
+      </div>
+
+      <div id="chat-view" class="screen hidden">
+        <div class="mobile-header chat-header">
+          <button id="back-btn" class="btn-back">← Back</button>
+          <div class="chat-header-info">
+            <div class="brand-title">Let's Try Support</div>
+            <span id="active-order-label" class="header-sub">Support Assistant</span>
+          </div>
+          <button id="toggle-tickets-btn" class="btn-ticket-pill hidden">Tickets</button>
+        </div>
+
+        <div id="order-banner" class="order-banner hidden"></div>
+        <div id="tickets-drawer" class="tickets-drawer hidden"></div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <div id="quick-options" class="quick-options"></div>
+
+        <div id="agent-handoff-bar" class="handoff-bar hidden">
+          <span>Talk to a human agent?</span>
+          <div class="handoff-actions">
+            <button type="button" id="talk-agent-btn" class="btn-handoff">Talk to an Agent</button>
+            <button type="button" id="dismiss-handoff-btn" class="btn-dismiss" aria-label="Reject">✕</button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-input-bar">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Write a message..."
+            autocomplete="off"
+          />
+          <button type="submit" id="send-btn" class="btn-send">➤</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
